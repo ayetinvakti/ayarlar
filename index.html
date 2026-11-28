@@ -7,6 +7,7 @@
     <title>Ayarlar | Ayetin Vakti</title>
     <meta name="robots" content="noindex, nofollow">
     <script src="https://ayetinvakti.github.io/menu.js" defer></script>
+    <link rel="stylesheet" href="https://ayetinvakti.github.io/sparkle.css?v=1">
     <meta name="theme-color" content="#10b981">
 
     <!-- Sayfa yüklenmeden önce kayıtlı dil, tema ve özel renkleri uygulayan script -->
@@ -25,7 +26,9 @@
             }
 
             // Yüzey görünümü: kayıt yoksa mat (mevcut görünüm); tema gibi yalnızca <html> üzerinde sınıf
-            if (localStorage.getItem('custom_finish') === 'glossy') document.documentElement.classList.add('finish-glossy');
+            const savedFin = localStorage.getItem('custom_finish');
+            if (savedFin === 'glossy' || savedFin === 'sparkle') document.documentElement.classList.add('finish-glossy');
+            if (savedFin === 'sparkle') document.documentElement.classList.add('finish-sparkle');
 
             // Renk Yükleme
             const customAccent = localStorage.getItem('custom_accent');
@@ -477,6 +480,7 @@
                 <div class="finish-group">
                     <button type="button" class="finish-btn" data-finish="matte" onclick="previewFinish('matte')" data-i18n="finishMatte">Mat</button>
                     <button type="button" class="finish-btn" data-finish="glossy" onclick="previewFinish('glossy')" data-i18n="finishGlossy">Parlak</button>
+                    <button type="button" class="finish-btn" data-finish="sparkle" onclick="previewFinish('sparkle')" data-i18n="finishSparkle">Simli</button>
                 </div>
             </div>
 
@@ -611,7 +615,7 @@
             ytDesc: "İçeriklerimizi takip edin", ytBtn: "YouTube ›",
             footerText: "Huzur ve İbadet Rehberliğiniz",
             colorModalDesc: "Uygulama renklerini dilediğiniz gibi kişiselleştirin.",
-            colorFinish: "4. Yüzey Görünümü", finishMatte: "Mat", finishGlossy: "Parlak", lastUpdate: "Son güncelleme",
+            colorFinish: "4. Yüzey Görünümü", finishMatte: "Mat", finishGlossy: "Parlak", finishSparkle: "Simli", lastUpdate: "Son güncelleme",
             colorAccent: "1. Vurgu Rengi", colorText: "2. Yazı Rengi", colorBg: "3. Arka Plan",
             colorSaveBtn: "Tüm Sayfalara Uygula", colorResetBtn: "Varsayılana Dön",
             modalAboutTitle: "Ayetin Vakti Hakkında",
@@ -676,7 +680,7 @@
             ytDesc: "Follow our content", ytBtn: "YouTube ›",
             footerText: "Your Guide to Peace & Worship",
             colorModalDesc: "Personalize app colors as you wish.",
-            colorFinish: "4. Surface Finish", finishMatte: "Matte", finishGlossy: "Glossy", lastUpdate: "Last updated",
+            colorFinish: "4. Surface Finish", finishMatte: "Matte", finishGlossy: "Glossy", finishSparkle: "Sparkle", lastUpdate: "Last updated",
             colorAccent: "1. Accent Color", colorText: "2. Text Color", colorBg: "3. Background",
             colorSaveBtn: "Apply to All Pages", colorResetBtn: "Reset to Default",
             modalAboutTitle: "About Ayetin Vakti",
@@ -741,7 +745,7 @@
             ytDesc: "تابع محتوانا", ytBtn: "يوتيوب ‹",
             footerText: "دليلك للسلام والعبادة",
             colorModalDesc: "قم بتخصيص ألوان التطبيق كما يحلو لك.",
-            colorFinish: "4. مظهر السطح", finishMatte: "مطفي", finishGlossy: "لامع", lastUpdate: "آخر تحديث",
+            colorFinish: "4. مظهر السطح", finishMatte: "مطفي", finishGlossy: "لامع", finishSparkle: "متلألئ", lastUpdate: "آخر تحديث",
             colorAccent: "1. لون التمييز", colorText: "2. لون النص", colorBg: "3. الخلفية",
             colorSaveBtn: "تطبيق على جميع الصفحات", colorResetBtn: "إعادة للوضع الافتراضي",
             modalAboutTitle: "حول وقت الآية",
@@ -959,10 +963,12 @@
 
     // ---- Yüzey görünümü (mat / parlak) ----
     function savedFinish() {
-        return localStorage.getItem('custom_finish') === 'glossy' ? 'glossy' : 'matte';
+        const f = localStorage.getItem('custom_finish');
+        return (f === 'glossy' || f === 'sparkle') ? f : 'matte';
     }
     function applyFinish(f) {
-        document.documentElement.classList.toggle('finish-glossy', f === 'glossy');
+        document.documentElement.classList.toggle('finish-glossy', f === 'glossy' || f === 'sparkle');
+        document.documentElement.classList.toggle('finish-sparkle', f === 'sparkle');
     }
     function markFinishButtons(f) {
         document.querySelectorAll('.finish-btn').forEach(b => b.classList.toggle('active', b.dataset.finish === f));
@@ -1060,7 +1066,7 @@
         if (touched.text) localStorage.setItem('custom_text', document.getElementById('textPicker').value);
         if (touched.bg) localStorage.setItem('custom_bg', document.getElementById('bgPicker').value);
         if (touched.finish) {
-            if (pendingFinish === 'glossy') localStorage.setItem('custom_finish', 'glossy');
+            if (pendingFinish === 'glossy' || pendingFinish === 'sparkle') localStorage.setItem('custom_finish', pendingFinish);
             else localStorage.removeItem('custom_finish');
         }
 
