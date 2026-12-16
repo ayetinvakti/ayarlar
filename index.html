@@ -125,6 +125,8 @@
         .app-title { font-size: 1.25rem; font-weight: 700; color: var(--accent-color); text-align: center; font-family: 'Georgia', serif; }
 
         .settings-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px; transition: 0.3s; }
+        #userNameInput { background: var(--bg-color); color: var(--text-color); border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 10px; font-size: 16px; font-family: inherit; width: 150px; max-width: 45vw; touch-action: manipulation; }
+        #userNameInput::placeholder { color: var(--text-muted); opacity: .7; }
         .settings-section-title { font-size: 0.85rem; font-weight: 700; color: var(--accent-color); text-transform: uppercase; }
 
         .setting-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
@@ -359,6 +361,18 @@
                 <option value="Yozgat">Yozgat</option>
                 <option value="Zonguldak">Zonguldak</option>
             </select>
+        </div>
+    </div>
+
+    <!-- Kişiselleştirme -->
+    <div class="settings-card">
+        <div class="settings-section-title" data-i18n="secPersonal">Kişiselleştirme</div>
+        <div class="setting-item">
+            <div class="setting-info">
+                <div class="setting-label" data-i18n="namePref">Adınız</div>
+                <div class="setting-desc" data-i18n="nameDesc">Ana sayfada sizi adınızla karşılarız. Adınız yalnızca bu cihazda saklanır.</div>
+            </div>
+            <input type="text" id="userNameInput" maxlength="20" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" dir="auto" oninput="saveUserName()" placeholder="Adınız">
         </div>
     </div>
 
@@ -599,6 +613,10 @@
             cityPref: "Varsayılan Konum",
             cityDesc: "Namaz vakitleri için il seçin",
             secNotifications: "Bildirim ve Hatırlatmalar",
+            secPersonal: "Kişiselleştirme",
+            namePref: "Adınız",
+            nameDesc: "Ana sayfada sizi adınızla karşılarız. Adınız yalnızca bu cihazda saklanır.",
+            namePlaceholder: "Adınız",
             reminderTimeLabel: "Vakit Hatırlatma Süresi",
             reminderTimeDesc: "Vakte ne kadar kala bildirim alınacağını seçin",
             rem0: "Vakit Girdiği An", rem5: "5 dakika kala", rem10: "10 dakika kala", rem15: "15 dakika kala", rem30: "30 dakika kala", rem60: "1 saat kala",
@@ -664,6 +682,10 @@
             cityPref: "Default Location",
             cityDesc: "Select city for prayer times",
             secNotifications: "Notifications & Reminders",
+            secPersonal: "Personalization",
+            namePref: "Your name",
+            nameDesc: "We greet you by name on the home page. Your name is stored only on this device.",
+            namePlaceholder: "Your name",
             reminderTimeLabel: "Prayer Reminder Time",
             reminderTimeDesc: "Choose how long before prayer time to be notified",
             rem0: "At prayer time", rem5: "5 mins before", rem10: "10 mins before", rem15: "15 mins before", rem30: "30 mins before", rem60: "1 hour before",
@@ -729,6 +751,10 @@
             cityPref: "الموقع الافتراضي",
             cityDesc: "اختر المدينة لمواقيت الصلاة",
             secNotifications: "الإشعارات والتذكيرات",
+            secPersonal: "التخصيص",
+            namePref: "اسمك",
+            nameDesc: "نرحّب بك باسمك في الصفحة الرئيسية. يُحفظ اسمك على هذا الجهاز فقط.",
+            namePlaceholder: "اسمك",
             reminderTimeLabel: "وقت التذكير بالصلاة",
             reminderTimeDesc: "اختر قبل كم من الوقت تريد أن يصلك الإشعار",
             rem0: "في وقت الصلاة", rem5: "قبل 5 دقائق", rem10: "قبل 10 دقائق", rem15: "قبل 15 دقيقة", rem30: "قبل 30 دقيقة", rem60: "قبل ساعة",
@@ -847,6 +873,8 @@
         renderMenuCheckboxes();
         renderVersionStamp();
         updateThemeColor();
+        const nameEl = document.getElementById('userNameInput');
+        if (nameEl && t.namePlaceholder) nameEl.placeholder = t.namePlaceholder;
     }
 
     // Tarayıcı çubuğu rengini (theme-color) o anki arka plan rengine eşitler
@@ -860,6 +888,15 @@
         const lang = document.getElementById('langSelect').value;
         localStorage.setItem('user_lang', lang);
         applyTranslations(lang);
+    }
+
+    // Ad yalnızca bu cihazda ('user_name') saklanır; ana sayfa karşılaması okur
+    function cleanUserName(v) {
+        return String(v || '').replace(/[\u0000-\u001F\u007F<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    }
+    function saveUserName() {
+        const v = cleanUserName(document.getElementById('userNameInput').value);
+        try { if (v) localStorage.setItem('user_name', v); else localStorage.removeItem('user_name'); } catch (e) {}
     }
 
     function saveCity() {
@@ -1123,6 +1160,8 @@
 
         const savedCity = localStorage.getItem('user_city') || 'Erzincan';
         document.getElementById('citySelectBox').value = savedCity;
+
+        document.getElementById('userNameInput').value = cleanUserName(localStorage.getItem('user_name'));
 
         const savedReminder = localStorage.getItem('prayer_reminder_time') || '10';
         document.getElementById('reminderTimeSelect').value = savedReminder;
