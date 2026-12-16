@@ -370,7 +370,7 @@
         <div class="setting-item">
             <div class="setting-info">
                 <div class="setting-label" data-i18n="namePref">Adınız</div>
-                <div class="setting-desc" data-i18n="nameDesc">Ana sayfada sizi adınızla karşılarız. Adınız yalnızca bu cihazda saklanır.</div>
+                <div class="setting-desc" data-i18n="nameDesc">Ana sayfada ve vakit bildirimlerinde sizi adınızla anarız. Ad cihazınızda saklanır; vakit bildirimleri açıksa bildirim sunucusuna da gönderilir.</div>
             </div>
             <input type="text" id="userNameInput" maxlength="20" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" dir="auto" oninput="saveUserName()" placeholder="Adınız">
         </div>
@@ -530,8 +530,9 @@
             <button class="modal-close" onclick="toggleModal('privacyModal')">✕</button>
         </div>
         <div class="modal-body">
-            <p data-i18n="modalPrivacyText1"><strong>Ayetin Vakti</strong> için hesap açmanız ya da ad, e-posta gibi kişisel bilgi vermeniz gerekmez. Dil, tema, renk, seçtiğiniz il, hatırlatma süresi ve hızlı menü tercihleri gibi ayarlarınız yalnızca kendi cihazınızdaki tarayıcı depolamasında (localStorage) saklanır.</p>
+            <p data-i18n="modalPrivacyText1"><strong>Ayetin Vakti</strong> için hesap açmanız ya da e-posta gibi kişisel bilgi vermeniz gerekmez. İsterseniz Ayarlar'dan adınızı girebilirsiniz; ana sayfada ve vakit bildirimlerinde sizi adınızla anmak için kullanılır. Ad, dil, tema, renk, seçtiğiniz il, hatırlatma süresi ve hızlı menü tercihleri gibi ayarlarınız kendi cihazınızdaki tarayıcı depolamasında (localStorage) saklanır; bildirimle ilgili istisnalar aşağıda anlatılmıştır.</p>
             <p data-i18n="modalPrivacyText2">Namaz vakitleri, kıble pusulası ve yakındaki camiler gibi bazı özellikler çalışabilmek için seçtiğiniz ili ya da (izin verirseniz) cihazınızın konumunu ilgili veri hizmeti sağlayıcılarına iletebilir. Konum izni tarayıcınız üzerinden verilir ve dilediğiniz zaman geri alınabilir.</p>
+            <p data-i18n="modalPrivacyText4">Arka plan (vakit) bildirimlerini açarsanız, bildirim gönderebilmek için cihazınızın bildirim adresi ve anahtarları, seçtiğiniz il, hatırlatma süresi, dil ve girdiyseniz adınız, Cloudflare üzerinde çalışan bildirim sunucumuzda saklanır. Mübarek gün hatırlatması seçerseniz seçtiğiniz günler de aynı sunucuya kaydedilir. Vakit bildirimlerini kapattığınızda adınız ve vakit hatırlatma tercihiniz sunucudan kaldırılır; hiçbir hatırlatma kalmadıysa kayıt tamamen silinir. 120 günden uzun süre güncellenmeyen kayıtlar otomatik silinir. Bildirimler şifrelenerek cihazınızın bildirim servisi (Apple, Google, Mozilla veya Microsoft) üzerinden size ulaştırılır.</p>
             <p data-i18n="modalPrivacyText3">Site GitHub Pages üzerinde barındırılır; barındırma sağlayıcısı olarak GitHub standart sunucu kayıtları tutabilir. Instagram ve YouTube bağlantıları, kendi gizlilik politikaları geçerli olan harici sitelere yönlendirir. Tarayıcı verilerinizi temizleyerek kayıtlı tercihlerinizi dilediğiniz zaman silebilirsiniz.</p>
         </div>
     </div>
@@ -615,7 +616,7 @@
             secNotifications: "Bildirim ve Hatırlatmalar",
             secPersonal: "Kişiselleştirme",
             namePref: "Adınız",
-            nameDesc: "Ana sayfada sizi adınızla karşılarız. Adınız yalnızca bu cihazda saklanır.",
+            nameDesc: "Ana sayfada ve vakit bildirimlerinde sizi adınızla anarız. Ad cihazınızda saklanır; vakit bildirimleri açıksa bildirim sunucusuna da gönderilir.",
             namePlaceholder: "Adınız",
             reminderTimeLabel: "Vakit Hatırlatma Süresi",
             reminderTimeDesc: "Vakte ne kadar kala bildirim alınacağını seçin",
@@ -641,8 +642,9 @@
             modalAboutText2: "Amacımız; namaz vakitlerinden Kur'an-ı Kerim okumaya, kıble pusulasından zikirmatiğe kadar İslami konulardaki dijital ihtiyaçlarınızı modern, sade ve reklamsız bir arayüzle tek bir çatı altında toplamaktır.",
             modalAboutText3: "Huzur ve İbadet Rehberliğiniz.",
             modalPrivacyTitle: "Gizlilik Politikası",
-            modalPrivacyText1: "<strong>Ayetin Vakti</strong> için hesap açmanız ya da ad, e-posta gibi kişisel bilgi vermeniz gerekmez. Dil, tema, renk, seçtiğiniz il, hatırlatma süresi ve hızlı menü tercihleri gibi ayarlarınız yalnızca kendi cihazınızdaki tarayıcı depolamasında (localStorage) saklanır.",
+            modalPrivacyText1: "<strong>Ayetin Vakti</strong> için hesap açmanız ya da e-posta gibi kişisel bilgi vermeniz gerekmez. İsterseniz Ayarlar'dan adınızı girebilirsiniz; ana sayfada ve vakit bildirimlerinde sizi adınızla anmak için kullanılır. Ad, dil, tema, renk, seçtiğiniz il, hatırlatma süresi ve hızlı menü tercihleri gibi ayarlarınız kendi cihazınızdaki tarayıcı depolamasında (localStorage) saklanır; bildirimle ilgili istisnalar aşağıda anlatılmıştır.",
             modalPrivacyText2: "Namaz vakitleri, kıble pusulası ve yakındaki camiler gibi bazı özellikler çalışabilmek için seçtiğiniz ili ya da (izin verirseniz) cihazınızın konumunu ilgili veri hizmeti sağlayıcılarına iletebilir. Konum izni tarayıcınız üzerinden verilir ve dilediğiniz zaman geri alınabilir.",
+            modalPrivacyText4: "Arka plan (vakit) bildirimlerini açarsanız, bildirim gönderebilmek için cihazınızın bildirim adresi ve anahtarları, seçtiğiniz il, hatırlatma süresi, dil ve girdiyseniz adınız, Cloudflare üzerinde çalışan bildirim sunucumuzda saklanır. Mübarek gün hatırlatması seçerseniz seçtiğiniz günler de aynı sunucuya kaydedilir. Vakit bildirimlerini kapattığınızda adınız ve vakit hatırlatma tercihiniz sunucudan kaldırılır; hiçbir hatırlatma kalmadıysa kayıt tamamen silinir. 120 günden uzun süre güncellenmeyen kayıtlar otomatik silinir. Bildirimler şifrelenerek cihazınızın bildirim servisi (Apple, Google, Mozilla veya Microsoft) üzerinden size ulaştırılır.",
             modalPrivacyText3: "Site GitHub Pages üzerinde barındırılır; barındırma sağlayıcısı olarak GitHub standart sunucu kayıtları tutabilir. Instagram ve YouTube bağlantıları, kendi gizlilik politikaları geçerli olan harici sitelere yönlendirir. Tarayıcı verilerinizi temizleyerek kayıtlı tercihlerinizi dilediğiniz zaman silebilirsiniz.",
             modalTermsTitle: "Kullanım Koşulları",
             modalTermsText1: "Bu uygulamayı kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız:",
@@ -684,7 +686,7 @@
             secNotifications: "Notifications & Reminders",
             secPersonal: "Personalization",
             namePref: "Your name",
-            nameDesc: "We greet you by name on the home page. Your name is stored only on this device.",
+            nameDesc: "We use your name on the home page and in prayer-time notifications. It is stored on your device, and also sent to the notification server if prayer-time notifications are on.",
             namePlaceholder: "Your name",
             reminderTimeLabel: "Prayer Reminder Time",
             reminderTimeDesc: "Choose how long before prayer time to be notified",
@@ -710,8 +712,9 @@
             modalAboutText2: "Our goal is to bring your digital needs in Islamic matters, from prayer times and reading the Qur'an to the qibla compass and dhikr counter, together under one roof with a modern, simple and ad-free interface.",
             modalAboutText3: "Your Guide to Peace and Worship.",
             modalPrivacyTitle: "Privacy Policy",
-            modalPrivacyText1: "You do not need an account or to provide personal details such as your name or email to use <strong>Ayetin Vakti</strong>. Your preferences (language, theme, colors, selected city, reminder time and quick menu choices) are stored only in your own browser (localStorage).",
+            modalPrivacyText1: "You do not need an account or to provide personal details such as your email to use <strong>Ayetin Vakti</strong>. If you like, you can enter your name in Settings; it is used to greet you on the home page and in prayer-time notifications. Your name and preferences (language, theme, colors, selected city, reminder time and quick menu choices) are stored in your own browser (localStorage); the exceptions for notifications are described below.",
             modalPrivacyText2: "Some features, such as prayer times, the qibla compass and nearby mosques, may send your selected city or, if you grant permission, your device's location to the relevant data service providers in order to work. Location permission is granted through your browser and can be revoked at any time.",
+            modalPrivacyText4: "If you turn on background (prayer-time) notifications, your device's notification address and keys, selected city, reminder time, language and, if you entered it, your name are stored on our notification server running on Cloudflare so that notifications can be sent. If you choose holiday reminders, the days you select are stored on the same server. When you turn off prayer-time notifications, your name and prayer reminder preference are removed from the server; if no reminders remain, the record is deleted entirely. Records not updated for more than 120 days are deleted automatically. Notifications are encrypted and delivered to you through your device's notification service (Apple, Google, Mozilla or Microsoft).",
             modalPrivacyText3: "The site is hosted on GitHub Pages; as the hosting provider, GitHub may keep standard server logs. Links to Instagram and YouTube take you to external sites governed by their own privacy policies. You can delete your saved preferences at any time by clearing your browser data.",
             modalTermsTitle: "Terms of Use",
             modalTermsText1: "By using this app, you are deemed to accept the following terms:",
@@ -753,7 +756,7 @@
             secNotifications: "الإشعارات والتذكيرات",
             secPersonal: "التخصيص",
             namePref: "اسمك",
-            nameDesc: "نرحّب بك باسمك في الصفحة الرئيسية. يُحفظ اسمك على هذا الجهاز فقط.",
+            nameDesc: "نستخدم اسمك في الصفحة الرئيسية وفي إشعارات أوقات الصلاة. يُحفظ على جهازك، ويُرسل أيضًا إلى خادم الإشعارات إذا كانت إشعارات الأوقات مفعّلة.",
             namePlaceholder: "اسمك",
             reminderTimeLabel: "وقت التذكير بالصلاة",
             reminderTimeDesc: "اختر قبل كم من الوقت تريد أن يصلك الإشعار",
@@ -779,8 +782,9 @@
             modalAboutText2: "هدفنا أن نجمع احتياجاتك الرقمية في الأمور الإسلامية، من مواقيت الصلاة وقراءة القرآن الكريم إلى بوصلة القبلة والمسبحة الإلكترونية، تحت سقف واحد بواجهة عصرية بسيطة وخالية من الإعلانات.",
             modalAboutText3: "دليلك للسلام والعبادة.",
             modalPrivacyTitle: "سياسة الخصوصية",
-            modalPrivacyText1: "لا تحتاج إلى حساب ولا إلى تقديم معلومات شخصية مثل الاسم أو البريد الإلكتروني لاستخدام <strong>وقت الآية</strong>. تُحفظ تفضيلاتك (اللغة والمظهر والألوان والمدينة المختارة ووقت التذكير وخيارات القائمة السريعة) في متصفحك أنت فقط (localStorage).",
+            modalPrivacyText1: "لا تحتاج إلى حساب ولا إلى تقديم معلومات شخصية مثل البريد الإلكتروني لاستخدام <strong>وقت الآية</strong>. يمكنك إدخال اسمك في الإعدادات إن شئت، ويُستخدم لتحيتك في الصفحة الرئيسية وفي إشعارات أوقات الصلاة. يُحفظ اسمك وتفضيلاتك (اللغة والمظهر والألوان والمدينة المختارة ووقت التذكير وخيارات القائمة السريعة) في متصفحك أنت (localStorage)؛ وتُوضَّح أدناه الاستثناءات المتعلقة بالإشعارات.",
             modalPrivacyText2: "قد ترسل بعض الميزات، مثل مواقيت الصلاة وبوصلة القبلة والمساجد القريبة، المدينة التي اخترتها أو موقع جهازك (إذا منحت الإذن) إلى مزوّدي خدمات البيانات المعنيّين كي تعمل. يُمنح إذن الموقع من خلال المتصفح ويمكنك سحبه في أي وقت.",
+            modalPrivacyText4: "إذا فعّلت إشعارات الخلفية (أوقات الصلاة)، فإن عنوان الإشعارات ومفاتيحه على جهازك والمدينة المختارة ووقت التذكير واللغة واسمك إن أدخلته تُحفظ على خادم الإشعارات لدينا الذي يعمل على Cloudflare كي نتمكن من إرسال الإشعارات. وإذا اخترت تذكيرات المناسبات الدينية فإن الأيام التي تختارها تُحفظ على الخادم نفسه. عند إيقاف إشعارات أوقات الصلاة يُزال اسمك وتفضيل التذكير من الخادم، وإذا لم يبقَ أي تذكير يُحذف السجل كليًا. تُحذف تلقائيًا السجلات التي لم تُحدَّث لأكثر من 120 يومًا. تُرسل الإشعارات مشفّرة عبر خدمة الإشعارات في جهازك (Apple أو Google أو Mozilla أو Microsoft).",
             modalPrivacyText3: "يُستضاف الموقع على GitHub Pages، وبصفتها مزوّد الاستضافة قد تحتفظ GitHub بسجلات الخوادم المعتادة. تنقلك روابط إنستغرام ويوتيوب إلى مواقع خارجية تخضع لسياسات الخصوصية الخاصة بها. يمكنك حذف تفضيلاتك المحفوظة في أي وقت بمسح بيانات المتصفح.",
             modalTermsTitle: "شروط الاستخدام",
             modalTermsText1: "باستخدامك لهذا التطبيق فإنك توافق على الشروط التالية:",
@@ -897,6 +901,26 @@
     function saveUserName() {
         const v = cleanUserName(document.getElementById('userNameInput').value);
         try { if (v) localStorage.setItem('user_name', v); else localStorage.removeItem('user_name'); } catch (e) {}
+        syncNameToServer();
+    }
+    // Vakit bildirimi açıksa adı bildirim sunucusunda da güncel tutar (abonelik yoksa hiçbir şey göndermez)
+    const PUSH_API = 'https://ayetin-vakti-push.hercayi9.workers.dev';
+    let nameTimer = null;
+    function syncNameToServer() {
+        clearTimeout(nameTimer);
+        nameTimer = setTimeout(async () => {
+            try {
+                if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+                const reg = await navigator.serviceWorker.getRegistration('/');
+                const sub = reg && reg.pushManager ? await reg.pushManager.getSubscription() : null;
+                if (!sub) return;
+                await fetch(PUSH_API + '/name', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ endpoint: sub.endpoint, name: cleanUserName(localStorage.getItem('user_name')) })
+                });
+            } catch (e) { /* sessiz geç */ }
+        }, 800);
     }
 
     function saveCity() {
